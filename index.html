@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sari-Salo Recipes</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <button class="logo logo-trigger" id="logoTrigger" type="button" aria-label="Sari-Salo Recipes logo">
+            <img src="logo.png" alt="Sari-Salo Recipes logo">
+            <span>Sari-saring Sarap, Pang-Salo-salo!</span>
+        </button>
+
+        <div class="nav-search">
+            <input type="text" id="searchInput" placeholder="Search recipe...">
+            <div id="liveSearchResults"></div>
+        </div>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#recipeContainer">Recipes</a>
+            <a href="#categories">Categories</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <video autoplay muted loop playsinline class="bg-video">
+            <source src="background.mp4" type="video/mp4">
+        </video>
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <h1>Welcome to Sari-Salo Recipes</h1>
+            <p>Your Home for Tasty Filipino Dishes</p>
+        </div>
+    </section>
+
+    <section class="categories" id="categories">
+        <h2>Recipe Categories</h2>
+        <div class="category-buttons">
+            <button class="active" data-category="All" onclick="changeCategory('All')" aria-pressed="true">All</button>
+            <button data-category="Vegetables" onclick="changeCategory('Vegetables')" aria-pressed="false">Vegetables</button>
+            <button data-category="Chicken" onclick="changeCategory('Chicken')" aria-pressed="false">Chicken</button>
+            <button data-category="Pork" onclick="changeCategory('Pork')" aria-pressed="false">Pork</button>
+            <button data-category="Seafood" onclick="changeCategory('Seafood')" aria-pressed="false">Seafood</button>
+            <button data-category="Desserts" onclick="changeCategory('Desserts')" aria-pressed="false">Desserts</button>
+            <button data-category="Drinks" onclick="changeCategory('Drinks')" aria-pressed="false">Drinks</button>
+            <button data-category="Pasta" onclick="changeCategory('Pasta')" aria-pressed="false">Pasta</button>
+            <button data-category="Noodles" onclick="changeCategory('Noodles')" aria-pressed="false">Noodles</button>
+        </div>
+    </section>
+
+    <section class="recipes">
+        <div id="recipeContainer"></div>
+        <nav id="pagination" aria-label="Recipe pages"></nav>
+    </section>
+
+    <section id="about">
+        <h2>About Sari-Salo</h2>
+        <p>
+            Sari-Salo Recipes is your collection of delicious Filipino meals,
+            from breakfast favorites to classic ulam and sweet desserts.
+        </p>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Sari-Salo Recipes | Made with love in the Philippines</p>
+    </footer>
+
+    <div class="admin-login-modal" id="adminLoginModal" hidden>
+        <form class="admin-login-card" id="adminLoginForm" autocomplete="off" novalidate>
+            <button class="admin-close" type="button" id="closeAdminLogin" aria-label="Close admin login">&times;</button>
+            <p class="admin-eyebrow">Private Kitchen</p>
+            <h2>Admin Login</h2>
+            <p class="admin-login-copy">Manage recipes, images, ingredients, and cooking procedures.</p>
+
+            <label for="adminUsername">Username</label>
+            <input type="email" id="adminUsername" placeholder="Enter username" required>
+
+            <label for="adminPassword">Password</label>
+            <div class="password-box">
+                <input type="password" id="adminPassword" placeholder="Enter password" required>
+                <i class="fa-solid fa-eye" id="togglePassword"></i>
+            </div>
+
+            <p class="admin-error" id="adminLoginError" role="alert"></p>
+            <button class="admin-login-btn" type="submit">Login</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

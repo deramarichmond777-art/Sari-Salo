@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sari-Salo Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page" data-page="dashboard">
+    <header class="admin-header">
+        <div class="brand-lockup">
+            <img src="logo.png" alt="Sari-Salo Recipes logo">
+            <div>
+                <p class="admin-kicker">Sari-Salo Control Panel</p>
+                <h1>Recipe Manager</h1>
+            </div>
+        </div>
+        <button class="logout-btn" id="logoutAdmin" type="button">Logout</button>
+    </header>
+
+    <main class="dashboard-shell">
+        <section class="stats-grid" aria-label="Admin statistics">
+            <div><strong id="totalRecipesStat">0</strong><span>Total Recipes</span></div>
+            <div><strong id="totalCategoriesStat">0</strong><span>Categories</span></div>
+            <div><strong id="quickRecipesStat">0</strong><span>30 Min or Less</span></div>
+            <div><strong id="averageRatingStat">0.0</strong><span>Average Rating</span></div>
+        </section>
+
+        <section class="admin-workspace">
+            <form class="recipe-editor" id="recipeForm">
+                <input type="hidden" id="recipeId">
+                <h2 id="recipeFormTitle">Add New Recipe</h2>
+
+                <label for="recipeName">Recipe Name</label>
+                <input type="text" id="recipeName" required>
+
+                <label for="recipeDescription">Short Description</label>
+                <textarea id="recipeDescription" rows="3" required></textarea>
+
+                <div class="form-row">
+                    <div>
+                        <label for="recipeCategory">Category</label>
+                        <select id="recipeCategory" required>
+                            <option>Vegetables</option>
+                            <option>Chicken</option>
+                            <option>Pork</option>
+                            <option>Seafood</option>
+                            <option>Desserts</option>
+                            <option>Drinks</option>
+                            <option>Pasta</option>
+                            <option>Noodles</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="recipeTime">Cooking Time</label>
+                        <input type="text" id="recipeTime" placeholder="45 min" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div>
+                        <label for="recipeDifficulty">Difficulty</label>
+                        <select id="recipeDifficulty" required>
+                            <option>Easy</option>
+                            <option>Medium</option>
+                            <option>Hard</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="recipeRating">Rating</label>
+                        <input type="number" id="recipeRating" min="1" max="5" step="0.1" value="4.8">
+                    </div>
+                </div>
+
+                <label for="recipeImageUpload">Upload Recipe Image</label>
+                <input type="file" id="recipeImageUpload" accept="image/*">
+                <img class="image-preview" id="imagePreview" src="logo.png" alt="Recipe image preview">
+
+                <label for="recipeIngredients">Ingredients with Exact Measurements</label>
+                <textarea id="recipeIngredients" rows="7" placeholder="1 tbsp cooking oil&#10;3 cloves garlic, minced&#10;500g chicken, cut into serving pieces" required></textarea>
+
+                <label for="recipeSteps">Cooking Procedure</label>
+                <textarea id="recipeSteps" rows="8" placeholder="Heat oil over medium heat.&#10;Saute garlic until fragrant.&#10;Add onions and cook until translucent." required></textarea>
+
+                <p class="form-error" id="recipeFormError" role="alert"></p>
+
+                <div class="form-actions">
+                    <button class="primary-btn" type="submit">Save Recipe</button>
+                    <button class="secondary-btn" id="clearRecipeForm" type="button">Clear</button>
+                </div>
+            </form>
+
+            <section class="recipe-library">
+                <div class="library-head">
+                    <div>
+                        <p class="admin-kicker">Recipe Library</p>
+                        <h2>Saved Recipes</h2>
+                    </div>
+                    <input type="search" id="adminRecipeSearch" placeholder="Search recipes">
+                </div>
+                <div class="admin-recipe-list" id="adminRecipeList"></div>
+            </section>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
